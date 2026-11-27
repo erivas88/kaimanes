@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(taskkill //PID 13680 //F)",
+      "Read(//c/Windows/System32/drivers/etc/**)",
+      "Read(//c/laragon/etc/apache2/sites-enabled/**)",
+      "Read(//c/laragon/etc/nginx/sites-enabled/**)",
+      "Bash(grep -rl \"www/kaimanes/public\\\\|www\\\\\\\\\\\\\\\\kaimanes\\\\\\\\\\\\\\\\public\" /c/laragon/etc/nginx/sites-enabled/ /c/laragon/etc/apache2/sites-enabled/ 2>/dev/null)",
+      "Read(//c/laragon/etc/nginx/sites-enabled//**)",
+      "Bash(xargs -I{} sh -c 'echo ==={}; grep -i \"root\\\\|server_name\\\\|ServerName\\\\|DocumentRoot\" {}')",
+      "Read(//c/laragon/etc/apache2/**)",
+      "Read(//c/laragon/www/**)",
+      "Bash(curl -s -o /tmp/real_sector.html -w \"%{http_code}\\\\n\" http://localhost/kaimanes/sector/)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -w \"\\\\nHTTP:%{http_code}\\\\n\" http://localhost/kaimanes/api/map-token)",
+      "Bash(netstat -ano)",
+      "Bash(curl -sv http://localhost/kaimanes/sector/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1/kaimanes/sector/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost/kaimanes/)",
+      "Bash(curl -s http://localhost/kaimanes/)",
+      "Bash(curl -s -o /dev/null -w \"map-token: %{http_code}\\\\n\" http://localhost/api/map-token)",
+      "Bash(curl -s -o /dev/null -w \"png: %{http_code}\\\\n\" http://localhost/images/icons/markers/pin-agua-superficial.png)",
+      "Bash(curl -s http://localhost/)",
+      "Bash(curl -sI http://localhost/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost/api/estaciones)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost/sector/)",
+      "Bash(php -r ' *)"
+    ]
+  }
+}
