@@ -45,7 +45,7 @@
           <img src="{{ asset('images/image.png') }}" style="max-width: 150px; height: auto; float: left; margin-right: 15px; padding: 10px 0;" alt="Logo Los Pelambres" class="logo">
         </a>
         <nav class="d-flex">
-          <a href="{{ url('/') }}" class="text-dark text-decoration-none mx-2 title_pop hover-underline">Mapa</a>
+          <a href="{{ url('/sector') }}" class="text-dark text-decoration-none mx-2 title_pop hover-underline">Mapa</a>
           <a href="{{ url('/glosary') }}" class="text-dark text-decoration-none mx-2  title_pop hover-underline">Glosario</a>
         </nav>
       </div>

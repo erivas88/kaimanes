@@ -7,17 +7,15 @@ $(document).ready(function() {
        });
     });
  
+    // El modal de bienvenida se muestra una sola vez por día en cada navegador.
     const today = new Date().toISOString().split('T')[0];
-    const lastShown = localStorage.getItem('modalLastShown');
- 
-    if (lastShown !== today) {
+    let yaMostrado = false;
+    try { yaMostrado = localStorage.getItem('modalLastShown') === today; } catch (e) {}
+
+    if (!yaMostrado) {
        $('#welcome').modal('show');
+       try { localStorage.setItem('modalLastShown', today); } catch (e) {}
     }
- 
-    $('#welcome .modal-footer button[data-bs-dismiss="modal"]').on('click', function() {
-       /*localStorage.setItem('modalLastShown', today);
-       console.log('Fecha guardada al hacer clic en Ingresar:', today);*/
-    });
 
 
     function detectZoom() {
